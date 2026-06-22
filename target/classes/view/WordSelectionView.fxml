@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ec.edu.espoch.englishcrosswordgenerator.controller.WordSelectionController"
+            styleClass="main-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="top-bar">
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <Label text="Word Selection" styleClass="top-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Story" onAction="#goBackToStory" styleClass="top-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="25" alignment="CENTER">
+            <padding>
+                <Insets top="30" right="35" bottom="30" left="35"/>
+            </padding>
+
+            <VBox spacing="12" styleClass="content-card" prefWidth="400">
+                <Label fx:id="lblStoryTitle" text="Story Title" styleClass="section-title"/>
+
+                <TextArea fx:id="txtStoryContent"
+                          editable="false"
+                          wrapText="true"
+                          prefHeight="430"
+                          styleClass="text-area-custom"/>
+            </VBox>
+
+            <VBox spacing="12" styleClass="content-card" prefWidth="280">
+                <Label text="Suggested Words" styleClass="section-title"/>
+
+                <ListView fx:id="lstSuggestedWords"
+                          prefHeight="330"
+                          styleClass="list-view-custom"/>
+
+                <Button text="Add Selected Word"
+                        onAction="#selectWord"
+                        styleClass="primary-button"/>
+
+                <Label text="Manual Word" styleClass="field-label"/>
+                <TextField fx:id="txtManualWord"
+                           promptText="Type a word"
+                           styleClass="input-field"/>
+
+                <Button text="Add Manual Word"
+                        onAction="#addManualWord"
+                        styleClass="secondary-button"/>
+            </VBox>
+
+            <VBox spacing="12" styleClass="content-card" prefWidth="280">
+                <Label text="Selected Words" styleClass="section-title"/>
+
+                <ListView fx:id="lstSelectedWords"
+                          prefHeight="390"
+                          styleClass="list-view-custom"/>
+
+                <Button text="Remove Word"
+                        onAction="#removeSelectedWord"
+                        styleClass="secondary-button"/>
+
+                <Button text="Next: Create Clues"
+                        onAction="#goToClues"
+                        styleClass="primary-button"/>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

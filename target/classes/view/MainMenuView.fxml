@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ec.edu.espoch.englishcrosswordgenerator.controller.MainMenuController"
+            styleClass="main-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="top-bar">
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <Label text="English Crossword Generator" styleClass="top-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Help"
+                    onAction="#openHelp"
+                    styleClass="top-button"/>
+
+            <Button text="Logout"
+                    onAction="#logout"
+                    styleClass="top-button"/>
+
+            <Button text="Exit"
+                    onAction="#exitApplication"
+                    styleClass="danger-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="25">
+            <padding>
+                <Insets top="35" right="45" bottom="35" left="45"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="8">
+                <Label text="Main Menu" styleClass="section-title"/>
+                <Label text="Create educational crosswords from English stories"
+                       styleClass="section-subtitle"/>
+            </VBox>
+
+            <GridPane hgap="20" vgap="20" alignment="CENTER">
+
+                <VBox GridPane.rowIndex="0"
+                      GridPane.columnIndex="0"
+                      alignment="CENTER"
+                      spacing="12"
+                      styleClass="menu-card">
+
+                    <Label text="Stories" styleClass="card-title"/>
+                    <Label text="Create or select an English story."
+                           styleClass="card-description"/>
+
+                    <Button text="Open Stories"
+                            onAction="#openStories"
+                            styleClass="primary-button"/>
+                </VBox>
+
+                <VBox GridPane.rowIndex="0"
+                      GridPane.columnIndex="1"
+                      alignment="CENTER"
+                      spacing="12"
+                      styleClass="menu-card">
+
+                    <Label text="Crossword" styleClass="card-title"/>
+                    <Label text="View your generated crossword."
+                           styleClass="card-description"/>
+
+                    <Button text="Open Crossword"
+                            onAction="#openCrossword"
+                            styleClass="primary-button"/>
+                </VBox>
+
+                <VBox GridPane.rowIndex="1"
+                      GridPane.columnIndex="0"
+                      alignment="CENTER"
+                      spacing="12"
+                      styleClass="menu-card">
+
+                    <Label text="Results" styleClass="card-title"/>
+                    <Label text="Validate answers and check score."
+                           styleClass="card-description"/>
+
+                    <Button text="Open Results"
+                            onAction="#openResults"
+                            styleClass="primary-button"/>
+                </VBox>
+
+                <VBox GridPane.rowIndex="1"
+                      GridPane.columnIndex="1"
+                      alignment="CENTER"
+                      spacing="12"
+                      styleClass="menu-card">
+
+                    <Label text="Help" styleClass="card-title"/>
+                    <Label text="Learn how to use the application."
+                           styleClass="card-description"/>
+
+                    <Button text="View Help"
+                            onAction="#openHelp"
+                            styleClass="secondary-button"/>
+                </VBox>
+
+            </GridPane>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ec.edu.espoch.englishcrosswordgenerator.controller.CrosswordGenerationController"
+            styleClass="main-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="top-bar">
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <Label text="Crossword Generation" styleClass="top-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Clues" onAction="#goBackToClues" styleClass="top-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="22">
+            <padding>
+                <Insets top="35" right="45" bottom="35" left="45"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="8">
+                <Label text="Generate Your English Crossword" styleClass="section-title"/>
+                <Label text="The crossword will be created using the selected words and clues."
+                       styleClass="section-subtitle"/>
+            </VBox>
+
+            <VBox spacing="12" styleClass="content-card" prefWidth="520">
+                <Label text="Words to Use" styleClass="field-label"/>
+
+                <ListView fx:id="lstWords"
+                          prefHeight="260"
+                          styleClass="list-view-custom"/>
+
+                <Label fx:id="lblStatus"
+                       text="Ready to generate crossword."
+                       styleClass="status-label"/>
+
+                <HBox spacing="12" alignment="CENTER">
+                    <Button text="Generate Crossword"
+                            onAction="#generateCrossword"
+                            styleClass="primary-button"/>
+
+                    <Button text="Preview Crossword"
+                            onAction="#previewCrossword"
+                            styleClass="secondary-button"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

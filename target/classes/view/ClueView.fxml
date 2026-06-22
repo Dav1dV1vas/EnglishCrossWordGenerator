@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ec.edu.espoch.englishcrosswordgenerator.controller.ClueController"
+            styleClass="main-root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="top-bar">
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <Label text="Clue Creation" styleClass="top-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Words" onAction="#goBackToWordSelection" styleClass="top-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="25" alignment="CENTER">
+            <padding>
+                <Insets top="35" right="45" bottom="35" left="45"/>
+            </padding>
+
+            <VBox spacing="12" styleClass="content-card" prefWidth="320">
+                <Label text="Selected Words" styleClass="section-title"/>
+
+                <ListView fx:id="lstWords"
+                          prefHeight="420"
+                          styleClass="list-view-custom"/>
+            </VBox>
+
+            <VBox spacing="14" styleClass="content-card" prefWidth="550">
+                <Label text="Write a Clue" styleClass="section-title"/>
+
+                <Label text="Selected Word" styleClass="field-label"/>
+                <TextField fx:id="txtSelectedWord"
+                           editable="false"
+                           promptText="Choose a word from the list"
+                           styleClass="input-field"/>
+
+                <Label text="Clue" styleClass="field-label"/>
+                <TextArea fx:id="txtClue"
+                          promptText="Write a clue in English..."
+                          wrapText="true"
+                          prefHeight="220"
+                          styleClass="text-area-custom"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="Save Clue"
+                            onAction="#saveClueForSelectedWord"
+                            styleClass="primary-button"/>
+
+                    <Button text="Next: Generate Crossword"
+                            onAction="#goToGeneration"
+                            styleClass="primary-button"/>
+                </HBox>
+
+                <Label text="Tip: select each word and write one clue before continuing."
+                       styleClass="help-text"/>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ec.edu.espoch.englishcrosswordgenerator.controller.LoginController"
+            styleClass="login-root">
+
+    <center>
+        <VBox alignment="CENTER" spacing="18" styleClass="login-card">
+            <padding>
+                <Insets top="35" right="40" bottom="35" left="40"/>
+            </padding>
+
+            <Label text="English Crossword Generator" styleClass="app-title"/>
+            <Label text="Learn English through stories and crosswords" styleClass="app-subtitle"/>
+
+            <VBox spacing="10" styleClass="form-container">
+                <Label text="Username" styleClass="field-label"/>
+
+                <TextField fx:id="txtUsername"
+                           promptText="Enter username"
+                           styleClass="input-field"/>
+
+                <Label text="Password" styleClass="field-label"/>
+
+                <PasswordField fx:id="txtPassword"
+                               promptText="Enter password"
+                               styleClass="input-field"/>
+
+                <Label fx:id="lblStatus"
+                       text=""
+                       styleClass="status-label"/>
+            </VBox>
+
+            <VBox spacing="10" alignment="CENTER">
+                <Button text="Login"
+                        onAction="#handleLogin"
+                        styleClass="primary-button"/>
+
+                <Button text="Clear"
+                        onAction="#clearFields"
+                        styleClass="secondary-button"/>
+            </VBox>
+
+            <Label text="User: ADMIN | Password: admin123" styleClass="help-text"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>
